@@ -24,8 +24,7 @@
 | Indexed Chunks | 160,730 |
 | Initial Evaluation Questions | 40 |
 
-인덱싱 규모는 초기 데이터 구축 결과이며,
-후속 평가에 사용된 데이터베이스 스냅샷과는 구분됩니다.
+인덱싱 규모는 전체 법령 구축본입니다. 초기 40문항 평가는 별도의 5,397개 PDF·120,730개 청크 스냅샷을 사용했습니다.
 
 ## System Pipeline
 
@@ -70,7 +69,7 @@ flowchart TD
 ## Evaluation
 
 초기 평가에서는 단순 질문 20개와 복합 질문 20개,
-총 40개 문항을 구성했습니다.
+총 40개 문항을 구성했습니다. 검색에는 Jina Embeddings v3 기반 Dense Retrieval(ChromaDB Top 10)과 BGE Reranker(`BAAI/bge-reranker-base`)를 사용했습니다.
 
 주요 검토 항목은 다음과 같습니다.
 
@@ -92,7 +91,7 @@ flowchart TD
 | Embedding | Jina Embeddings v3 |
 | Vector Database | ChromaDB |
 | Retrieval | Dense Retrieval |
-| Reranker | BGE Reranker / GTE Reranker 실험 |
+| Reranker | 초기 40문항 평가: BGE Reranker · 별도 생성 실험: GTE Reranker |
 | LLM | EEVE-Korean-Instruct-10.8B |
 | LLM Serving | LM Studio |
 | Framework | LangChain |
@@ -120,15 +119,14 @@ Hybrid Search 실험을 진행했습니다.
 ### Legal RAG — Hybrid Search Experiment
 
 - 한국어 형태소 기반 BM25
-- Dense Retrieval + BM25
+- Jina Embeddings v3 Dense Retrieval + BM25
 - Reciprocal Rank Fusion (RRF)
 - GTE Reranker
 - 검색 결과 및 답변 실패 사례 분석
 
 [Hybrid Search Experiment Repository](https://github.com/zczc729/legal-rag-hybrid-search)
 
-후속 실험은 도로교통법 계열 문서를 대상으로 진행했으며,
-전체 법령 코퍼스에 Hybrid Search를 적용한 결과는 아닙니다.
+후속 Hybrid Search의 적용 및 평가 범위는 도로교통법 계열 PDF 3개에서 구축한 553개 청크입니다.
 
 ## Limitations
 
